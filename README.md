@@ -106,6 +106,10 @@ teaches Python's pandas with real neuroscience, clinical-trial and FDA data, and
 ready-made prompts for ChatGPT and Codex. New to notebooks? Start with
 [`data-science/JUPYTER.md`](data-science/JUPYTER.md).
 
+🧠 **See where it leads:** the [Neuron Explorer](https://garrettjohnlaw.github.io/vibe-starter/explorer/),
+an interactive dashboard of 2,333 real neurons, built from the same code and running
+right in your browser.
+
 ## Your database
 
 Your app has a real database. The notes on the home page are saved in it, so they're

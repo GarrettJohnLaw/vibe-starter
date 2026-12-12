@@ -28,6 +28,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run pytest --nbmake *.ipynb
+      - run: uv run pytest
 
   check:
     runs-on: ubuntu-latest
@@ -42,6 +43,12 @@ jobs:
       - run: npm run check
       # The site lives at https://<user>.github.io/<repo>/, so build for that path.
       - run: npx vite build --base=/${{ github.event.repository.name }}/
+      # The Neuron Explorer dashboard runs in the browser (stlite), so it's just files:
+      # published at https://<user>.github.io/<repo>/explorer/
+      - run: |
+          mkdir -p dist/explorer
+          cp data-science/web/index.html dist/explorer/
+          cp data-science/neuron_explorer.py data-science/neurons.py data-science/get_data.py dist/explorer/
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:

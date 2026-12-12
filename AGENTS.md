@@ -67,6 +67,14 @@ A separate Python project for learning pandas with real drug-development data. R
   check for missing values before averaging; FDA side-effect report counts are not
   rates. Never present anything as medical advice.
 - Explain every chart in one plain sentence: what it shows and what it doesn't.
+- **Neuron Explorer** (`neuron_explorer.py` + `neurons.py`) also runs in the browser on
+  GitHub Pages via stlite (`web/index.html`), which means:
+  - Only use packages that work in Pyodide (pandas, altair, numpy are fine). Don't add
+    scipy or anything with native code without checking. If you add one, also add it to
+    `requirements` in `web/index.html`.
+  - If you add a Python file the dashboard imports, add it to `files` in
+    `web/index.html` **and** to the copy step in `.github/workflows/check.yml`.
+  - Run `uv run pytest` after changes (it clicks through the dashboard).
 
 ## Hard rules: never break these
 

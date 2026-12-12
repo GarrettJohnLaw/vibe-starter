@@ -14,6 +14,43 @@ lessons alongside if you like; these projects are where you use what you learn.
 
 ---
 
+## 🧠 Neuron Explorer (live dashboard)
+
+**Try it:** <https://garrettjohnlaw.github.io/vibe-starter/explorer/>. Your own copy of
+this project publishes it at `https://<your-username>.github.io/<project-name>/explorer/`.
+
+An interactive dashboard for the Allen neurons: filter by condition, species, cell type,
+brain area and layer; compare groups (with automatic warnings when a group has too few
+donors); plot any two measurements against each other; and inspect a single neuron with
+its electrical trace, shape, and how it ranks.
+
+It's an example of where the notebook skills lead: the same pandas code, turned into an
+app someone else can use. The files:
+
+| File                 | What it does                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `neuron_explorer.py` | The dashboard (built with [Streamlit](https://streamlit.io))                                                                   |
+| `neurons.py`         | Loading, tidying and summarizing the data (tested in `tests/`)                                                                 |
+| `web/index.html`     | Runs the dashboard in the browser with [stlite](https://github.com/whitphx/stlite), so GitHub Pages can host it with no server |
+
+**Run it on your computer** (after `uv sync`, see [JUPYTER.md](JUPYTER.md)):
+
+```bash
+cd data-science
+uv run streamlit run neuron_explorer.py
+```
+
+Your browser opens it at <http://localhost:8501>. Edit `neuron_explorer.py`, save, and the
+page offers to rerun. Press **Ctrl + C** in the terminal to stop.
+
+**Test it:** `uv run pytest` (runs the data tests and clicks through the dashboard).
+
+**Good to know:** the live version runs Python inside your browser, so the first visit takes
+10–40 seconds to start. Each visitor downloads the data straight from the Allen Institute;
+this repo never stores a copy.
+
+---
+
 ## The projects
 
 ### 1. Neurons from the operating room 🧠 → [`01-neurons.ipynb`](01-neurons.ipynb) ✅

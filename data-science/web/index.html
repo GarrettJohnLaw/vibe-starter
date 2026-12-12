@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Neuron Explorer, running entirely in the visitor's browser.
+
+  stlite runs the Streamlit dashboard (../neuron_explorer.py) with Python compiled to
+  WebAssembly, so it can be hosted as a plain static page on GitHub Pages: no server.
+  The GitHub workflow copies this page plus the three Python files into the site at
+  /explorer/. The Allen data is downloaded live from the Allen Institute by each visitor.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neuron Explorer</title>
+    <meta
+      name="description"
+      content="Explore 2,333 real human and mouse neurons from the Allen Cell Types Database."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
+    />
+    <style>
+      #loading {
+        font-family: system-ui, sans-serif;
+        max-width: 32rem;
+        margin: 20vh auto;
+        padding: 0 1.5rem;
+        color: #44403c;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="loading">
+        <h1>🧠 Neuron Explorer</h1>
+        <p>
+          Starting Python in your browser and downloading 2,333 neurons from the
+          Allen Institute. The first visit takes about 20–40 seconds; after that
+          it's faster.
+        </p>
+      </div>
+    </div>
+    <script type="module">
+      import { mount } from 'https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js'
+
+      mount(
+        {
+          entrypoint: 'neuron_explorer.py',
+          requirements: ['altair'],
+          files: {
+            'neuron_explorer.py': { url: './neuron_explorer.py' },
+            'neurons.py': { url: './neurons.py' },
+            'get_data.py': { url: './get_data.py' },
+          },
+          streamlitConfig: {
+            'theme.primaryColor': '#4338ca',
+            'client.toolbarMode': 'viewer',
+          },
+        },
+        document.getElementById('root'),
+      )
+    </script>
+  </body>
+</html>
