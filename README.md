@@ -6,11 +6,14 @@ so the AI can't easily break things, delete your work, or leak passwords.
 
 ## One-time setup (about 15 minutes)
 
-1. **Install Node.js** (the engine that runs the project): download the **LTS** version
-   from <https://nodejs.org> and run the installer.
+1. **Install Node.js** (the engine that runs the project):
+   - **Mac / Windows:** download the **LTS** version from <https://nodejs.org> and run
+     the installer.
+   - **Linux:** see [Linux setup](#linux-setup) below. Don't use `apt install nodejs`:
+     it's usually too old.
 2. **Install an editor**: [VS Code](https://code.visualstudio.com) or
    [Cursor](https://cursor.com). When it suggests extensions for this project, click
-   **Install**.
+   **Install**. (Linux: use the `.deb` or `.rpm` download, not Flatpak.)
 3. **Install Claude Code** (your AI assistant): follow <https://claude.com/claude-code>.
 4. Open this folder in your editor, open the **Terminal** (menu: _Terminal → New
    Terminal_), and run:
@@ -18,6 +21,44 @@ so the AI can't easily break things, delete your work, or leak passwords.
    ```bash
    npm install
    ```
+
+### Linux setup
+
+Tested on Ubuntu 24.04; any recent distro works the same way. In a terminal:
+
+1. Install the basics (Ubuntu/Debian; on Fedora use `sudo dnf install curl git`):
+
+   ```bash
+   sudo apt install curl git
+   ```
+
+2. Install **nvm**, which installs and switches Node versions for you:
+
+   ```bash
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+   ```
+
+   **Close the terminal and open a new one** so it can find `nvm`.
+
+3. Go into this project's folder and install the Node version it needs (the `.nvmrc`
+   file tells nvm which):
+
+   ```bash
+   cd vibe-starter
+   nvm install
+   ```
+
+   (If it first says _"You need to run `nvm install`"_, that's just nvm noticing the
+   project wants a Node version you don't have yet. Running `nvm install` fixes it.)
+
+4. **VS Code:** download the `.deb` (Ubuntu/Debian) or `.rpm` (Fedora) from
+   <https://code.visualstudio.com/download> and open it to install. Avoid the Flatpak
+   version: its sandbox can't see the project's tools.
+
+Then continue with step 3 above (Claude Code) and `npm install`.
+
+> The AI's safety rules block "download and run" commands like these, so you run them
+> yourself. That's on purpose: it's how you stay in charge of what gets installed.
 
 ## Every day
 
@@ -62,7 +103,8 @@ it at your own pace.
 
 **Into data and drug development?** The [`data-science/`](data-science/README.md) track
 teaches Python's pandas with real neuroscience, clinical-trial and FDA data, and includes
-ready-made prompts for ChatGPT and Codex.
+ready-made prompts for ChatGPT and Codex. New to notebooks? Start with
+[`data-science/JUPYTER.md`](data-science/JUPYTER.md).
 
 ## Your database
 

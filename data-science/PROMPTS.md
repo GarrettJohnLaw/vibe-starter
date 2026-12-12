@@ -54,7 +54,8 @@ first cell to run.
 ## 2. Codex or Claude Code (in this project)
 
 Use from this project folder, in [Codex](https://openai.com/codex) or Claude Code. Both
-read `AGENTS.md`, so they follow this project's safety rules.
+read `AGENTS.md`, so they follow this project's safety rules. For a setup-only prompt, see
+the end of [`JUPYTER.md`](JUPYTER.md).
 
 ### a) Help me with Project 1
 

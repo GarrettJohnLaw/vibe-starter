@@ -3,6 +3,8 @@
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
     "oxc.oxc-vscode",
-    "qwtel.sqlite-viewer"
+    "qwtel.sqlite-viewer",
+    "ms-python.python",
+    "ms-toolsai.jupyter"
   ]
 }

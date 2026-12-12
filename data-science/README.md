@@ -117,7 +117,9 @@ Notes:
 
 ## Start here
 
-**Project 1 is ready:** [`01-neurons.ipynb`](01-neurons.ipynb). Pick one way to open it:
+**Project 1 is ready:** [`01-neurons.ipynb`](01-neurons.ipynb). New to notebooks? The
+**[Jupyter setup guide](JUPYTER.md)** walks through every step, for Linux, Mac and
+Windows, and has fixes for common problems. The short version:
 
 **A. In your browser (nothing to install).** Open the notebook on GitHub and click
 **Open in Colab** at the top. Sign in with a Google account, then press **Shift + Enter**
