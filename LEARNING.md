@@ -52,13 +52,14 @@ Your computer vs. the internet. GitHub stores your code; GitHub Pages serves you
 
 How a page remembers and reacts.
 
-- [ ] State: a value the page remembers (like the click counter)
+- [ ] State: a value the page remembers (like the text you're typing in the notes box)
 - [ ] Events: reacting to clicks and typing
 - [ ] Forms: collecting input and checking it
-- [ ] Why the counter resets when you refresh (this leads to Level 5)
+- [ ] State vs. saved data: why typed text vanishes on refresh but saved notes don't
+      (this leads to Level 5)
 
-**You've got it when:** you can add a second counter without help.
-**Ask the AI:** "Explain `useState` using my counter as the example."
+**You've got it when:** you can add a click counter to the page without help.
+**Ask the AI:** "Explain `useState` using my notes box as the example."
 **Read more:** [react.dev — Quick Start](https://react.dev/learn)
 
 ## Level 5 — Data and the backend
@@ -69,15 +70,25 @@ between people, you need a server and a database.
 Think of a restaurant: the **front end** is the dining room, the **server** is the kitchen,
 the **database** is the pantry, and an **API** is the waiter carrying orders between them.
 
-- [ ] Front end vs. back end: what runs where
-- [ ] APIs and requests: how the page asks for data
-- [ ] Databases: tables, rows, and columns (like a spreadsheet)
-- [ ] Supabase: a hosted database you can see in a dashboard
+In this project: `src/api.ts` is the waiter, `server/app.ts` is the kitchen, and
+`data/app.db` is the pantry.
 
-**You've got it when:** you can explain why your counter forgets, and what would make it
-remember.
-**Ask the AI:** "What's the simplest way to save this data so it's still there tomorrow?"
-**Read more:** [Supabase docs](https://supabase.com/docs)
+- [ ] Front end vs. back end: what runs where
+- [ ] APIs and requests: follow one note from the Add button to the database
+- [ ] Databases: tables, rows, and columns (like a spreadsheet)
+- [ ] SQL basics: `SELECT`, `WHERE`, `ORDER BY` (lessons 1–9 in `db/practice-queries.sql`)
+- [ ] Counting and grouping: `COUNT`, `SUM`, `GROUP BY` (lessons 10–13)
+- [ ] Joins: combining tables with `JOIN` and `LEFT JOIN` (lessons 14–22)
+- [ ] Changing data safely: `INSERT`, `UPDATE`, `DELETE` and why `WHERE` matters
+- [ ] Backups: why `/undo` can't bring data back
+- [ ] Going live with data: why the live site has no database, and what Supabase is
+
+**You've got it when:** you can write a query that shows each customer's total spending,
+without looking at the lessons.
+**Ask the AI:** "Add a 'done' checkbox to my notes, and show me every file you changed."
+**Practice:** `npm run db:seed`, then `npm run db:examples`.
+**Read more:** [SQLBolt](https://sqlbolt.com) (interactive SQL lessons) ·
+[Supabase docs](https://supabase.com/docs)
 
 ## Level 6 — Logins and safety
 

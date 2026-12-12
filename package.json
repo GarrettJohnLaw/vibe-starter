@@ -4,15 +4,22 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --open",
+    "dev": "concurrently --names site,server --prefix-colors blue,green --kill-others-on-fail \"vite --open\" \"npm:server\"",
+    "server": "node --disable-warning=ExperimentalWarning --watch server/index.ts",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "oxlint",
     "test": "vitest run",
     "format": "prettier --write .",
-    "check": "prettier --check . && oxlint && tsc -b && vitest run && vite build"
+    "check": "prettier --check . && oxlint && tsc -b && vitest run && vite build",
+    "db:seed": "node --disable-warning=ExperimentalWarning scripts/sql.ts seed",
+    "db:examples": "node --disable-warning=ExperimentalWarning scripts/sql.ts examples",
+    "db:backup": "node --disable-warning=ExperimentalWarning scripts/backup-db.ts",
+    "sql": "node --disable-warning=ExperimentalWarning scripts/sql.ts"
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -24,6 +31,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.1.0",
     "jsdom": "^31.2.0",
     "oxlint": "^1.94.0",
     "prettier": "^3.10.2",
@@ -33,6 +41,6 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   }
 }

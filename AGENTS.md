@@ -39,8 +39,13 @@ understandable to them.
 - Vite + React + TypeScript (strict) + Tailwind CSS 4. Style with Tailwind classes only.
 - Tests: Vitest + Testing Library. Lint: oxlint. Formatting: Prettier.
 - Mobile-first. Text contrast at least 4.5:1. Buttons and links at least 44×44px to tap.
-- This is a front-end-only app. If they need a database or login, recommend Supabase and
-  explain what it is before setting it up.
+- Back end: a small API in `server/` (Hono) on port 3001; the page calls it via `/api/...`
+  (see `src/api.ts`). Database: SQLite in `data/app.db`, tables defined in `server/db.ts`.
+  Add a route in `server/app.ts`, a test in `server/app.test.ts`, and a function in
+  `src/api.ts` together.
+- The database **only runs on their computer**. The live GitHub Pages site has no server.
+  If they want saved data on the live site, explain this and suggest Supabase before
+  building anything. For logins, recommend Supabase Auth or Clerk.
 
 ## Hard rules: never break these
 
@@ -55,12 +60,21 @@ understandable to them.
 5. Don't edit `.claude/settings.json`, `.claude/hooks/`, or `.github/` unless the person
    explicitly asks. These are the safety rails.
 6. Don't deploy, publish, or push anywhere unless they ask.
+7. **Protect their data.** The database (`data/app.db`) is not in git, so `/undo` can't
+   restore it. Run `npm run db:backup` before any change to tables or bulk edits. Never
+   delete the database file or drop a table without asking. Every `UPDATE`/`DELETE` needs
+   a `WHERE`.
+8. **SQL uses `?` placeholders, always.** Never build SQL by pasting in values from the
+   browser (that's how SQL injection happens). Validate every field the server receives.
 
 ## Useful commands
 
-| Command          | What it does                                                     |
-| ---------------- | ---------------------------------------------------------------- |
-| `npm run dev`    | Starts the app and opens it in the browser                       |
-| `npm run check`  | Runs every safety check. Must pass before calling something done |
-| `npm run format` | Tidies up code formatting                                        |
-| `npm test`       | Runs the tests                                                   |
+| Command                           | What it does                                                       |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`                     | Starts the site and the API server, opens the browser              |
+| `npm run check`                   | Runs every safety check. Must pass before calling something done   |
+| `npm run format`                  | Tidies up code formatting                                          |
+| `npm test`                        | Runs the tests                                                     |
+| `npm run sql -- "SELECT ..."`     | Runs a read-only query; add `--write` to change data (auto-backup) |
+| `npm run db:backup`               | Copies the database to `data/backups/`                             |
+| `npm run db:seed` / `db:examples` | Loads the sample café tables / runs the SQL lessons                |

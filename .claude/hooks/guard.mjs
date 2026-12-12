@@ -33,6 +33,23 @@ const rules = [
     'Piping a download into the shell is blocked.',
   ],
   [/\bnpm\s+publish\b/, 'Publishing to npm is blocked.'],
+  // Database: data isn't in git, so /undo can't bring it back.
+  [
+    /\brm\b[^|;&]*(\.db\b|\bdata\b)/,
+    'Deleting the database is blocked. Run `npm run db:backup`, then ask the person.',
+  ],
+  [
+    /\bDROP\s+(TABLE|DATABASE)\b/i,
+    'DROP TABLE deletes a whole table and its data. Ask the person first.',
+  ],
+  [
+    /\bDELETE\s+FROM\s+\w+\s*(["';]|$)/i,
+    'DELETE without WHERE removes every row. Add a WHERE clause.',
+  ],
+  [
+    /\bUPDATE\s+\w+\s+SET\b(?![^"';]*\bWHERE\b)/i,
+    'UPDATE without WHERE changes every row. Add a WHERE clause.',
+  ],
 ]
 
 for (const [pattern, reason] of rules) {

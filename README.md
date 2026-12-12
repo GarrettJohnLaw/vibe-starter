@@ -60,12 +60,45 @@ Type these to the AI at any time:
 roadmap, from "what's a component" to databases and logins. Type `/teach` to work through
 it at your own pace.
 
+## Your database
+
+Your app has a real database. The notes on the home page are saved in it, so they're
+still there after you refresh. It's a single file, `data/app.db`, that lives only on
+your computer. It's never uploaded, and the live site doesn't have it (see below).
+
+**Learn SQL**, the language for asking a database questions:
+
+```bash
+npm run db:seed       # load sample café data: customers, a menu, and orders
+npm run db:examples   # run 25 short lessons and see the results
+```
+
+The lessons are in [`db/practice-queries.sql`](db/practice-queries.sql), from
+`SELECT * FROM customers` up to joining three tables. Try your own:
+
+```bash
+npm run sql -- "SELECT name, price FROM menu_items WHERE price < 4"
+```
+
+That's read-only, so it can't change anything. To change data, add `--write`. A backup is
+made first:
+
+```bash
+npm run sql -- --write "UPDATE menu_items SET price = 3.25 WHERE name = 'Espresso'"
+```
+
+**Backups:** `npm run db:backup` saves a copy in `data/backups/`. `/undo` restores code,
+**not** data, so back up before big changes. To see your tables like a spreadsheet,
+install the recommended _SQLite Viewer_ extension and click `data/app.db`.
+
 ## The guardrails
 
 - **Safety checks** (`npm run check`): formatting, a code-mistake finder, type checking,
   tests, and a full build. The AI is told not to call anything "done" until they pass.
 - **Blocked commands**: the AI can't run commands that permanently delete files or
-  history, use admin rights, or read your secrets file. If it tries, it's stopped and told why.
+  history, use admin rights, or read your secrets file. It also can't delete your
+  database, drop a table, or run an `UPDATE`/`DELETE` without a `WHERE`. If it tries,
+  it's stopped and told why.
 - **Secrets stay secret**: passwords and API keys go in a file named `.env`, which is never
   uploaded. Copy `.env.example` to `.env` to start one. ⚠️ Anything named `VITE_...` _is_
   visible to the public, so never put a secret key there.
@@ -89,6 +122,10 @@ they all pass**, updates your live site. A broken version never goes live.
 ⚠️ A public project means anyone can read your code, which is why secrets must only ever
 live in `.env`.
 
+⚠️ **The live site has no database.** GitHub Pages only serves the page itself, so the
+notes box shows "can't reach the database" there. When you want saved data online, ask
+the AI about Supabase (Level 5 in `LEARNING.md`).
+
 ## When you're stuck
 
 - **The page is blank or shows an error**: copy the error (or take a screenshot) and paste
@@ -105,6 +142,9 @@ live in `.env`.
 | ---------------- | ----------------------------------------------------- |
 | `src/App.tsx`    | Your home page. Start here                            |
 | `src/*.test.tsx` | Tests: small programs that check your app still works |
+| `server/`        | The back end: the API and database setup              |
+| `db/`            | Sample data and SQL lessons                           |
+| `data/app.db`    | Your database (never uploaded)                        |
 | `AGENTS.md`      | The rules the AI follows in this project              |
 | `.claude/`       | AI settings and the safety guard                      |
 | `.env`           | Your secrets (you create it; never uploaded)          |
