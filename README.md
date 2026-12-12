@@ -60,6 +60,10 @@ Type these to the AI at any time:
 roadmap, from "what's a component" to databases and logins. Type `/teach` to work through
 it at your own pace.
 
+**Into data and drug development?** The [`data-science/`](data-science/README.md) track
+teaches Python's pandas with real neuroscience, clinical-trial and FDA data, and includes
+ready-made prompts for ChatGPT and Codex.
+
 ## Your database
 
 Your app has a real database. The notes on the home page are saved in it, so they're

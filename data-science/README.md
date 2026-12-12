@@ -1,0 +1,135 @@
+# Data science track: drug development with real data
+
+Learn **pandas**, Python's spreadsheet-on-steroids library, by answering real questions
+about neuroscience and drug development. Every dataset here is public, free, and used by
+working scientists.
+
+The track follows the shape of Codecademy's
+[Learn Data Analysis with Pandas](https://www.codecademy.com/learn/data-processing-pandas):
+**basics → aggregates → multiple tables**, one real project each. Do the Codecademy
+lessons alongside if you like; these projects are where you use what you learn.
+
+> **Don't want to set anything up yet?** Copy a prompt from [`PROMPTS.md`](PROMPTS.md)
+> into ChatGPT and follow along in Google Colab, a free notebook that runs in your browser.
+
+---
+
+## The projects
+
+### 1. Neurons from the operating room 🧠
+
+_Pandas basics: loading, exploring, filtering, charts_
+
+The [Allen Cell Types Database](https://celltypes.brain-map.org) has detailed
+measurements of **2,333 real neurons**: 1,920 from mice and 413 from people. The human
+neurons come from tissue removed during brain surgery, mostly for **epilepsy** (350
+cells) and some for **tumors** (63 cells). Each row is one neuron: where it was in the
+brain, its shape, and how it fires electrically.
+
+Questions to answer:
+
+- How many neurons per species? Per brain region?
+- Do human neurons fire differently from mouse neurons? (`ef__avg_firing_rate`,
+  `ef__vrest` = resting voltage, `ef__threshold_i_long_square` = how much current it
+  takes to make it fire)
+- Are neurons from epilepsy patients more excitable than those from tumor patients?
+- Spiny vs. aspiny neurons (`tag__dendrite_type`): how different are they?
+
+**Why it matters for drugs:** many anti-seizure medicines work by making neurons
+_harder to fire_. These measurements are the properties those drugs act on.
+
+**Be honest:** only 63 tumor cells, from a handful of patients, so any difference is a
+_lead_, not a finding. Saying this clearly is what scientists do.
+
+### 2. The drug development funnel ⚗️
+
+_Aggregates: `groupby`, `value_counts`, pivot tables_
+
+[ClinicalTrials.gov](https://clinicaltrials.gov) lists over 230,000 interventional drug
+studies worldwide. Most drugs that enter Phase 1 never reach approval. Where do they fall
+out, and why?
+
+- How many trials are in each phase? How many were stopped early?
+- What fraction is terminated in Phase 1 vs. 2 vs. 3?
+- The `WhyStopped` field is free text. Group the reasons: enrollment, efficacy, safety,
+  business decision.
+- Industry vs. university (`LeadSponsorClass`): who runs which phases?
+- Pick a disease area (epilepsy, Alzheimer's, oncology) and compare.
+
+### 3. From first trial to FDA approval 💊
+
+_Multiple tables: `merge`, cleaning messy names, dates_
+
+The FDA's [Drugs@FDA](https://open.fda.gov/apis/drug/drugsfda/) data includes **1,785
+new molecular entities** ("Type 1": genuinely new drugs, not new versions of old ones).
+Join them to their clinical trials.
+
+- Approvals per year: is the rate going up?
+- Which companies get the most new drugs approved?
+- For a set of drugs, how many years from the first trial to approval?
+- The real-world lesson: names don't match across datasets ("PFIZER INC" vs. "Pfizer").
+  Cleaning is most of the job.
+
+### Bonus: Side-effect detective 🔍
+
+_Aggregates + charts + careful thinking_
+
+The FDA's adverse event reports
+([FAERS](https://open.fda.gov/apis/drug/event/)) record side effects reported by doctors
+and patients. Compare the top reactions within a drug class: GLP-1 drugs (semaglutide,
+tirzepatide), statins, or SSRIs.
+
+**Key lesson:** a _report count_ is not a _rate_. Popular drugs get more reports; scary
+news drives reporting. Learning why you can't conclude "drug A is more dangerous than
+drug B" from this data is the point.
+
+### Capstone: The epilepsy pipeline 🧩
+
+_Everything together, written up as a short report_
+
+Combine epilepsy drug trials from ClinicalTrials.gov with the Allen epilepsy-patient
+neurons. Which drug mechanisms are being tested, how far do they get, and what do the
+neurons tell you about the target? Finish with a 1-page summary with 3 charts that you
+could show someone in the industry.
+
+---
+
+## The data (all verified working)
+
+| Dataset                                      | Get it                                                                                                                                                                                                                                                    | License                                                                                     |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Allen Cell Types (CSV)                       | `https://api.brain-map.org/api/v2/data/query.csv?criteria=model::ApiCellTypesSpecimenDetail,rma::options%5Bnum_rows$eqall%5D`                                                                                                                             | [Allen terms](https://alleninstitute.org/terms-of-use/): free for research, cite the source |
+| ClinicalTrials.gov (CSV)                     | `https://clinicaltrials.gov/api/v2/studies?format=csv&query.cond=epilepsy&query.intr=drug&pageSize=1000`                                                                                                                                                  | Public domain                                                                               |
+| ClinicalTrials.gov (JSON, incl. why stopped) | `https://clinicaltrials.gov/api/v2/studies?query.cond=epilepsy&query.intr=drug&pageSize=1000&fields=NCTId,BriefTitle,Phase,OverallStatus,WhyStopped,LeadSponsorName,LeadSponsorClass,StartDate,CompletionDate,EnrollmentCount,InterventionName,Condition` | Public domain                                                                               |
+| FDA new drug approvals (JSON)                | `https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_class_code:"TYPE%201"+AND+submissions.submission_type:"ORIG"&limit=1000`                                                                                                            | Public domain (CC0)                                                                         |
+| FDA side-effect counts (JSON)                | `https://api.fda.gov/drug/event.json?search=patient.drug.openfda.generic_name:"semaglutide"&count=patient.reaction.reactionmeddrapt.exact&limit=20`                                                                                                       | Public domain (CC0)                                                                         |
+
+Notes:
+
+- ClinicalTrials.gov returns up to 1,000 studies per request. For more, follow the
+  `nextPageToken` in the JSON response. The CSV export has no "why stopped" column, so use
+  the JSON link for Project 2.
+- openFDA allows 1,000 results per request (use `&skip=1000` for the next page) and about
+  1,000 requests a day without a key.
+- Downloaded data goes in `data-science/data/`, which git ignores. Keep the download
+  code in a script so anyone can re-create it. Allen asks to be cited: _"Allen Institute
+  for Brain Science. Allen Cell Types Database. celltypes.brain-map.org"_.
+
+## Two ways to start
+
+**Easiest (nothing to install):** open [Google Colab](https://colab.research.google.com),
+then paste the **ChatGPT tutor prompt** from [`PROMPTS.md`](PROMPTS.md) into ChatGPT. It
+teaches you one cell at a time.
+
+**On your computer (in this project):** paste the **Codex / Claude Code prompt** from
+[`PROMPTS.md`](PROMPTS.md) into Codex or Claude Code. It sets up Python, Jupyter, and the
+first notebook here, following the rules in `AGENTS.md`.
+
+## Rules of good science (the AI follows these too)
+
+- **Correlation isn't causation.** Say "is associated with", not "causes".
+- **Always report how many.** "Epilepsy neurons fired faster (n = 350 vs. 63 cells, from
+  N patients)".
+- **Look before you conclude.** Check missing values and odd numbers before averaging.
+- **This is learning, not medical advice.** Never use these results to make health
+  decisions. openFDA says the same.

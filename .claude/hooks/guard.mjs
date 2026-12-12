@@ -33,6 +33,10 @@ const rules = [
     'Piping a download into the shell is blocked.',
   ],
   [/\bnpm\s+publish\b/, 'Publishing to npm is blocked.'],
+  [
+    /\bpip3?\s+install\b/,
+    'Use `uv add <package>` in data-science/ so the package is recorded.',
+  ],
   // Database: data isn't in git, so /undo can't bring it back.
   [
     /\brm\b[^|;&]*(\.db\b|\bdata\b)/,

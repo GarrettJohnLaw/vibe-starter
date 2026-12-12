@@ -33,3 +33,6 @@ dist-ssr
 
 # Local database (your data, not code) and its backups
 data/
+
+# Downloaded datasets (re-create with data-science/get_data.py)
+data-science/data/

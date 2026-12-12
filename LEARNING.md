@@ -115,3 +115,22 @@ Habits that make you faster and the AI more useful.
 
 **You've got it when:** you fix a small bug from the error message alone.
 **Read more:** [The Odin Project](https://www.theodinproject.com) when you're ready to go deeper.
+
+## Level 8 — Data science track (pandas + drug development)
+
+A separate track for analysing real data in Python: neurons from the Allen Institute,
+clinical trials, and FDA drug approvals. Start with
+[`data-science/README.md`](data-science/README.md), or paste a prompt from
+[`data-science/PROMPTS.md`](data-science/PROMPTS.md) into ChatGPT to learn in your browser.
+
+- [ ] DataFrames: loading a CSV and looking around (`head`, `info`, `describe`)
+- [ ] Selecting and filtering rows and columns
+- [ ] Adding columns and cleaning messy values
+- [ ] Aggregates: `groupby`, `value_counts`, pivot tables
+- [ ] Combining tables with `merge` (pandas' version of SQL's JOIN)
+- [ ] Charts with matplotlib/seaborn, each explained in one honest sentence
+- [ ] Sample sizes, missing data, and "associated with" vs. "causes"
+
+**You've got it when:** you finish the capstone: a 1-page report with 3 charts that you
+could show someone in the pharmaceutical industry.
+**Read more:** [Codecademy — Learn Data Analysis with Pandas](https://www.codecademy.com/learn/data-processing-pandas)

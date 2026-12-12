@@ -47,6 +47,22 @@ understandable to them.
   If they want saved data on the live site, explain this and suggest Supabase before
   building anything. For logins, recommend Supabase Auth or Clerk.
 
+## Data science (`data-science/`)
+
+A separate Python project for learning pandas with real drug-development data. Read
+`data-science/README.md` before working there.
+
+- Python via **uv** only (`uv add <pkg>`, `uv run ...`). Never `pip install`.
+- Jupyter notebooks, numbered by project (`01-neurons.ipynb`, ...). Short markdown
+  explanations between cells; exercises with hidden hints. Build one project at a time.
+- Downloaded data goes in `data-science/data/` (git-ignored), always via
+  `data-science/get_data.py`, so it can be re-created. Never commit data files.
+- Cite the Allen Institute when using Allen data.
+- **Honest science:** say "associated with", never "causes"; always state sample sizes;
+  check for missing values before averaging; FDA side-effect report counts are not
+  rates. Never present anything as medical advice.
+- Explain every chart in one plain sentence: what it shows and what it doesn't.
+
 ## Hard rules: never break these
 
 1. **Never put secrets in code.** API keys go in `.env` (git-ignored). Anything starting
