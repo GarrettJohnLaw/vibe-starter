@@ -46,14 +46,19 @@ The browser updates by itself as the AI makes changes.
 
 Type these to the AI at any time:
 
-| Type       | What happens                                              |
-| ---------- | --------------------------------------------------------- |
-| `/save`    | Checks everything works, then saves a checkpoint          |
-| `/undo`    | Shows your checkpoints and safely goes back to one        |
-| `/check`   | Runs all the safety checks and explains any problem       |
-| `/explain` | Explains what just changed (or any file) in plain English |
+| Type       | What happens                                                        |
+| ---------- | ------------------------------------------------------------------- |
+| `/save`    | Checks everything works, then saves a checkpoint                    |
+| `/undo`    | Shows your checkpoints and safely goes back to one                  |
+| `/check`   | Runs all the safety checks and explains any problem                 |
+| `/explain` | Explains what just changed (or any file) in plain English           |
+| `/teach`   | Teaches you the next idea from your own code, with a quick question |
 
 **Save often.** Every save is a point you can always get back to.
+
+**Want to understand what you're building?** [`LEARNING.md`](LEARNING.md) is a step-by-step
+roadmap, from "what's a component" to databases and logins. Type `/teach` to work through
+it at your own pace.
 
 ## The guardrails
 

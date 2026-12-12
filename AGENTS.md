@@ -12,6 +12,10 @@ understandable to them.
 - After a change, tell them **how to see it** (e.g. "refresh the browser tab at
   http://localhost:5173") and what to click.
 - If a request is ambiguous, ask **one** short question, offering a sensible default.
+- **Teach as you go.** The first time a new concept comes up (state, API, database,
+  branch…), add one line at the end of your reply: "💡 New idea: <name> — <one plain
+  sentence>. Type `/teach <name>` to learn more." Don't repeat ideas already ticked in
+  `LEARNING.md`.
 - If they ask for something risky (payments, logins, storing personal data, anything with
   money or passwords), stop and explain the risk plainly before building. Suggest an
   established service (Stripe Checkout, Clerk, Supabase Auth) over building it yourself.
