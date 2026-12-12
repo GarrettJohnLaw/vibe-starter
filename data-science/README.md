@@ -12,6 +12,10 @@ lessons alongside if you like; these projects are where you use what you learn.
 > **Don't want to set anything up yet?** Copy a prompt from [`PROMPTS.md`](PROMPTS.md)
 > into ChatGPT and follow along in Google Colab, a free notebook that runs in your browser.
 
+> **Already know the science and want to learn AI?** See
+> **[`AI-PROJECTS.md`](AI-PROJECTS.md)**: five projects that use Claude on clinical-trial,
+> FDA-label and PubMed data, each with a way to measure how accurate the AI was.
+
 ---
 
 ## 🧠 Neuron Explorer (live dashboard)

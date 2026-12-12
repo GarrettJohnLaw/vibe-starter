@@ -67,6 +67,12 @@ A separate Python project for learning pandas with real drug-development data. R
   check for missing values before averaging; FDA side-effect report counts are not
   rates. Never present anything as medical advice.
 - Explain every chart in one plain sentence: what it shows and what it doesn't.
+- **Applied AI projects** (`data-science/AI-PROJECTS.md`): use the official `anthropic`
+  library (`uv add anthropic`), credentials from `ant auth login` or `ANTHROPIC_API_KEY`
+  in `.env`, never in code or notebooks. Default model `claude-opus-5-5`. Cache every
+  model answer to `data-science/data/` so reruns don't cost money. Every AI result needs
+  a hand-labelled answer key and an accuracy score before any conclusion. Nothing that
+  calls the API goes on GitHub Pages: publish saved results, not live calls.
 - **Neuron Explorer** (`neuron_explorer.py` + `neurons.py`) also runs in the browser on
   GitHub Pages via stlite (`web/index.html`), which means:
   - Only use packages that work in Pyodide (pandas, altair, numpy are fine). Don't add

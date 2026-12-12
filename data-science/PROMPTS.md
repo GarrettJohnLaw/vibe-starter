@@ -93,6 +93,26 @@ data-science/[02-trial-funnel].ipynb:
 Never present results as medical advice.
 ```
 
+### c) Start an applied AI project
+
+```text
+Read AGENTS.md, data-science/README.md and data-science/AI-PROJECTS.md first.
+
+About me: [your background]. I know the science; I'm here to learn how to build with AI.
+Teach me as we go: explain each new AI idea (structured output, evaluation, retrieval,
+batches, tools) in plain English before we use it, and let me write the parts I want to
+learn.
+
+Let's do Project [A1] from AI-PROJECTS.md as data-science/[a1-landscape].ipynb:
+1. Add the download to data-science/get_data.py, using the URLs in AI-PROJECTS.md.
+2. Help me build the hand-labelled answer key BEFORE running the AI on everything.
+3. Save every AI answer to data-science/data/ so reruns are free.
+4. Score the AI against my answer key, show me its mistakes, and only then write
+   conclusions, using the real numbers.
+5. Never put an API key in code or a notebook. Run the checks from AGENTS.md, then
+   commit with a plain-English message.
+```
+
 ---
 
 ## Tips
