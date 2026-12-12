@@ -53,8 +53,13 @@ A separate Python project for learning pandas with real drug-development data. R
 `data-science/README.md` before working there.
 
 - Python via **uv** only (`uv add <pkg>`, `uv run ...`). Never `pip install`.
-- Jupyter notebooks, numbered by project (`01-neurons.ipynb`, ...). Short markdown
-  explanations between cells; exercises with hidden hints. Build one project at a time.
+- Jupyter notebooks, numbered by project (`01-neurons.ipynb`, ...). New projects copy the
+  style of `01-neurons.ipynb`: short explanations between cells, exercises with hidden
+  hints, an honest "what can we say?" section. Build one project at a time.
+- Exercise cells stay empty (comments only) so every notebook runs top to bottom. Check
+  from `data-science/`: `uv run ruff check .`, `uv run ruff format .`,
+  `uv run pytest --nbmake *.ipynb`. Commit notebooks without outputs.
+- Before writing a conclusion into a notebook, run the code and use the real numbers.
 - Downloaded data goes in `data-science/data/` (git-ignored), always via
   `data-science/get_data.py`, so it can be re-created. Never commit data files.
 - Cite the Allen Institute when using Allen data.

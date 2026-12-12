@@ -16,7 +16,7 @@ lessons alongside if you like; these projects are where you use what you learn.
 
 ## The projects
 
-### 1. Neurons from the operating room 🧠
+### 1. Neurons from the operating room 🧠 → [`01-neurons.ipynb`](01-neurons.ipynb) ✅
 
 _Pandas basics: loading, exploring, filtering, charts_
 
@@ -115,15 +115,35 @@ Notes:
   code in a script so anyone can re-create it. Allen asks to be cited: _"Allen Institute
   for Brain Science. Allen Cell Types Database. celltypes.brain-map.org"_.
 
-## Two ways to start
+## Start here
 
-**Easiest (nothing to install):** open [Google Colab](https://colab.research.google.com),
-then paste the **ChatGPT tutor prompt** from [`PROMPTS.md`](PROMPTS.md) into ChatGPT. It
-teaches you one cell at a time.
+**Project 1 is ready:** [`01-neurons.ipynb`](01-neurons.ipynb). Pick one way to open it:
 
-**On your computer (in this project):** paste the **Codex / Claude Code prompt** from
-[`PROMPTS.md`](PROMPTS.md) into Codex or Claude Code. It sets up Python, Jupyter, and the
-first notebook here, following the rules in `AGENTS.md`.
+**A. In your browser (nothing to install).** Open the notebook on GitHub and click
+**Open in Colab** at the top. Sign in with a Google account, then press **Shift + Enter**
+on each cell. For a tutor alongside, paste the ChatGPT prompt from
+[`PROMPTS.md`](PROMPTS.md) into ChatGPT.
+
+**B. On your computer.**
+
+1. Install **uv**, which installs and manages Python for you: follow
+   <https://docs.astral.sh/uv/getting-started/installation/>.
+2. In the terminal:
+
+   ```bash
+   cd data-science
+   uv sync
+   ```
+
+3. Open `01-neurons.ipynb` in VS Code (install the **Jupyter** extension if it asks). Click
+   **Select Kernel** in the top right and choose the one in `.venv`. Or run
+   `uv run jupyter lab` to open it in your browser instead.
+
+Projects 2 and onwards don't exist yet: ask your AI to build each one when you've finished
+the last (prompt in [`PROMPTS.md`](PROMPTS.md)).
+
+**Checks:** `uv run pytest --nbmake *.ipynb` runs every notebook top to bottom, and GitHub
+does the same on every upload.
 
 ## Rules of good science (the AI follows these too)
 

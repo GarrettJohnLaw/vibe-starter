@@ -36,3 +36,10 @@ data/
 
 # Downloaded datasets (re-create with data-science/get_data.py)
 data-science/data/
+
+# Python environment and caches for data-science/
+data-science/.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/

@@ -51,10 +51,12 @@ first cell to run.
 
 ---
 
-## 2. Codex or Claude Code (sets it up in this project)
+## 2. Codex or Claude Code (in this project)
 
 Use from this project folder, in [Codex](https://openai.com/codex) or Claude Code. Both
-read `AGENTS.md`, so they follow this project's safety rules. Paste:
+read `AGENTS.md`, so they follow this project's safety rules.
+
+### a) Help me with Project 1
 
 ```text
 Read AGENTS.md and data-science/README.md first.
@@ -62,23 +64,32 @@ Read AGENTS.md and data-science/README.md first.
 About me: [your background, e.g. "biology background, interested in drug development,
 never programmed"]. Explain everything in plain English, one step at a time.
 
-Set up the data-science track in the data-science/ folder:
-1. Create a Python project there with uv (pyproject.toml + uv.lock), with pandas,
-   matplotlib, seaborn, requests, jupyter and ruff. Explain what uv and each package are
-   in one line each. Don't use pip.
-2. Write data-science/get_data.py, which downloads the datasets listed in the README
-   into data-science/data/ (git-ignored). Use the exact URLs from the README, handle
-   ClinicalTrials.gov's nextPageToken paging, be polite to the APIs, and print what it
-   saved. Run it and show me how many rows each file has.
-3. Create data-science/01-neurons.ipynb for Project 1 ONLY: short markdown explanations
-   between cells, starter code, "your turn" exercises with the answer hidden in a
-   collapsible hint, and a "you've got it when..." check at the end. Cite the Allen
-   Institute as the README says.
-4. Show me how to open and run the notebook in VS Code (or with `uv run jupyter lab`).
-5. Run `uv run ruff check data-science`, then commit with a plain-English message.
+I'm working through data-science/01-neurons.ipynb. Help me get it running (uv sync,
+then open it in VS Code with the .venv kernel), then be my tutor: when I'm stuck on a
+"Your turn" exercise, give me a hint before the answer, and explain any error in plain
+English before fixing it. Don't fill in the exercises for me unless I ask.
+```
 
-Do NOT build Projects 2-3 yet. I'll ask when I've finished Project 1. Never present
-results as medical advice, and always state sample sizes.
+### b) Build the next project (when you've finished the last one)
+
+```text
+Read AGENTS.md and data-science/README.md first, then open
+data-science/01-neurons.ipynb and copy its style exactly.
+
+I've finished Project [1]. Build Project [2] from the README as
+data-science/[02-trial-funnel].ipynb:
+1. Add a download function for its data to data-science/get_data.py, using the exact
+   URLs from the README (handle ClinicalTrials.gov's nextPageToken paging; be polite to
+   the APIs). The notebook should load the saved file, or download it if missing.
+2. Same structure as Project 1: short plain-English explanations between cells, real
+   pharma context, "Your turn" exercises with hidden hints, an honest "what can we
+   say?" section with sample sizes, and a "You've got it when..." checklist.
+3. Before writing any conclusion in the text, run the code and check the real numbers.
+4. Run `uv run ruff check .`, `uv run ruff format .` and
+   `uv run pytest --nbmake *.ipynb` from data-science/, then commit with a
+   plain-English message.
+
+Never present results as medical advice.
 ```
 
 ---
